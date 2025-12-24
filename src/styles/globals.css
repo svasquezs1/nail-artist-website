@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colores Luxury */
+@layer base {
+  :root {
+    /* 🌞 Luxury Light */
+    --app-bg: #f6f3ee;
+    --surface: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border-soft: #e7e2d9;
+    --accent-gold: #c9a24d;
+  }
+
+  .dark {
+    /* 🌙 Luxury Dark */
+    --app-bg: #0b0e14;
+    --surface: #111827;
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --border-soft: #1f2937;
+    --accent-gold: #d4af37;
+  }
+
+  body {
+    background-color: var(--app-bg);
+    color: var(--text-main);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.fade-in {
+  animation: fadeIn 650ms ease-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  .card-premium {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 1rem; /* rounded-2xl aprox */
+    box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+  }
+
+  .dark .card-premium {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+}
+
+
+@layer components {
+  .label-lux {
+    @apply text-sm font-medium text-slate-700 dark:text-slate-200;
+  }
+
+  .input-lux {
+    @apply w-full rounded-xl border px-4 py-3 text-sm
+      bg-white text-slate-900 border-slate-200
+      placeholder:text-slate-400
+      focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]/40
+      dark:bg-slate-950 dark:text-slate-100 dark:border-slate-800
+      dark:placeholder:text-slate-500;
+  }
+
+  .textarea-lux {
+    @apply w-full rounded-xl border px-4 py-3 text-sm
+      bg-white text-slate-900 border-slate-200
+      placeholder:text-slate-400
+      focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]/40
+      dark:bg-slate-950 dark:text-slate-100 dark:border-slate-800
+      dark:placeholder:text-slate-500;
+  }
+
+  .select-lux {
+    @apply w-full rounded-xl border px-4 py-3 text-sm
+      bg-white text-slate-900 border-slate-200
+      focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]/40
+      dark:bg-slate-950 dark:text-slate-100 dark:border-slate-800;
+  }
+
+  .card-premium {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+  }
+  .dark .card-premium {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+}
